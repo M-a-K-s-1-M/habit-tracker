@@ -4,45 +4,18 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
   provider = "postgresql"
 }
 
-
-model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  password  String
-  habits    Habit[]
-  createdAt DateTime @default(now())
-}
-
 model Habit {
-  id                String    @id @default(cuid())
-  title             String
-  description       String?
-  userId            String
-  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  logs              HabitLog[]
-  currentStreak     Int       @default(0)
-  longestStreak     Int       @default(0)
-  lastCompletedDate DateTime?
-  createdAt         DateTime  @default(now())
-
-  @@index([userId])
-}
-
-model HabitLog {
-  id        String   @id @default(cuid())
-  habitId   String
-  habit     Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
-  date      DateTime
-  completed Boolean  @default(false)
-
-  @@unique([habitId, date])
-  @@index([habitId, date])
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

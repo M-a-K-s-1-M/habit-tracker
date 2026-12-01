@@ -1,8 +1,7 @@
 {
   "compilerOptions": {
-    "module": "preserve",
+    "module": "commonjs",
     "moduleResolution": "bundler",
-    "resolvePackageJsonExports": true,
     "esModuleInterop": true,
     "isolatedModules": true,
     "declaration": true,
@@ -21,7 +20,6 @@
     "incremental": true,
     "skipLibCheck": true,
     "strict": true,
-    "strictPropertyInitialization": false,
-    "resolveJsonModule": true
+    "strictPropertyInitialization": false
   }
 }
