@@ -13,9 +13,62 @@ datasource db {
   provider = "postgresql"
 }
 
+model User {
+  id       String @id @default(cuid())
+  email    String @unique
+  password String
+
+  refreshTokens RefreshToken[]
+
+  habits Habit[]
+}
+
+model RefreshToken {
+  id        String @id @default(cuid())
+  tokenHash String @unique
+
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
+
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+  revokedAt DateTime?
+
+  @@index([userId])
+}
+
 model Habit {
-  id        Int      @id @default(autoincrement())
-  name      String
+  id          String  @id @default(cuid())
+  title       String  @unique
+  description String?
+
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
+
+  logs HabitLog[]
+
+  targetDays        Int @default(21)
+  totalCompleteDays Int @default(0)
+
+  currentStreak    Int       @default(0)
+  longestStreak    Int       @default(0)
+  lastComletedDate DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model HabitLog {
+  id String @id @default(cuid())
+
+  habit   Habit  @relation(fields: [habitId], references: [id])
+  habitId String
+
+  date      DateTime
+  completed Boolean  @default(false)
+
+  @@unique([habitId, date])
+  @@index([habitId, date])
 }
