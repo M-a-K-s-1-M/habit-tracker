@@ -5,5 +5,6 @@ import { HabitsController } from './habits.controller';
 @Module({
   controllers: [HabitsController],
   providers: [HabitsService],
+  exports: [HabitsService]
 })
-export class HabitsModule {}
+export class HabitsModule { }
